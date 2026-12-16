@@ -1,0 +1,21 @@
+{
+	// Serves the built prototype from a Cloudflare Worker in the MirrorWorks
+	// account. There is no Worker script: Cloudflare serves the files directly.
+	//
+	// Build:  npm run build
+	// Deploy: npx wrangler@4.168.0 deploy --config apps/web/wrangler.jsonc
+	//
+	// This file stays in apps/web, not the repository root, because the old
+	// Cloudflare Pages project builds from the root and must not read it.
+	"name": "mirrorworksux",
+	"account_id": "a49d1d200ba5a8363a2e41e885a504a8",
+	"compatibility_date": "2026-04-21",
+	"assets": {
+		"directory": "./build",
+		// Deep links: React Router needs index.html for any path with no file.
+		"not_found_handling": "single-page-application"
+	},
+	// The workers.dev address is how the site is tested before
+	// app.mirrorworks.ai moves here.
+	"workers_dev": true
+}
